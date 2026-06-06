@@ -6,17 +6,17 @@ UNIFORM_FONT = ("Segoe UI", 10)
 
 WHITE      = "#ffffff"
 BLACK      = "#000000"
-HEADER_BG  = "#eae8f0"
-ROW_ALT    = "#f7f6fb"
-ROW_SEL    = "#dcd8f0"
-BORDER     = "#dde0ee"
-FG_DARK    = "#1a1a2e"
-FG_MUTED   = "#9aa3c2"
+HEADER_BG  = "#e0f7f9"
+ROW_ALT    = "#f0fbfb"
+ROW_SEL    = "#b2ebf2"
+BORDER     = "#a7dbe2"
+FG_DARK    = "#004d4d"
+FG_MUTED   = "#66a3a3"
 
-font_color_sidebar = "white"
-sidebar_color = "#8A5F41"
-active_color  = "#A77F60"
-content_color = "#F3E4C9"
+font_color_sidebar = "#ffffff"
+sidebar_color  = "#009688"
+active_color   = "#40e0d0"
+content_color  = "#e0ffff"
 black = "#070707"
 
 def main():

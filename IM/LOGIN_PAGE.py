@@ -4,9 +4,10 @@ from main import main
 import sqlite3
 
 def login_page():
-      background_outside_frame = "#D6EFFF"
-      background = "#F3E4C9"
+      background_outside_frame = "#b2ebf2"
+      background              = "#e0ffff"
       background_inside_frame = "#ffffff"
+
 
       root = Tk()
       root.title("Dormi Management System")
@@ -18,7 +19,7 @@ def login_page():
       frame.place(relx=0.5, rely=0.5, anchor=CENTER, width=960, height=440)
 
       # ── Left: Image ───────────────────────────────────────────────
-      img_raw = Image.open("Dormi.png")
+      img_raw = Image.open(r"C:\Users\Machine\Downloads\color teal\Desktop-Application-DORMI\IM\Dormi.png")
       img_raw = img_raw.resize((600, 440))
       img = ImageTk.PhotoImage(img_raw)
 
@@ -57,10 +58,11 @@ def login_page():
 
       # Button
       btn = Button(right, text="Log In", font=("Arial", 11, "bold"),
-                  bg="#A77F60", fg="#ffffff",
-                  activebackground="#c3c3c3", activeforeground="#ffffff",
-                  relief=FLAT, bd=0, cursor="hand2")
+             bg="#009688", fg="#ffffff",
+             activebackground="#40e0d0", activeforeground="#ffffff",
+             relief=FLAT, bd=0, cursor="hand2")
       btn.pack(fill=X, ipady=10)
+
 
       btn.bind("<Button-1>", lambda event: main())
 

@@ -77,9 +77,9 @@ def login_page():
             return result is not None
 
 
-      background_outside_frame = "#FFE8BB"
-      background = "#F3E4C9"
-      background_inside_frame = "#ffffff"
+      background_outside_frame = "#5DC9C9"
+      background = "#1BD1F1"
+      background_inside_frame = "#5db9c5"
 
       root = Tk()
       root.title("Dormi Management System")
@@ -121,7 +121,7 @@ def login_page():
       password_entry.pack(fill=X, ipady=8, pady=(4, 28))
 
       # Button
-      btn = Button(right, text="Log In", font=("Arial", 11, "bold"),bg="#A77F60", fg="#ffffff",activebackground="#858585",relief=FLAT, bd=0, cursor="hand2", command=lambda: login_action())
+      btn = Button(right, text="Log In", font=("Arial", 11, "bold"),bg="#60A2A7", fg="#ffffff",activebackground="#75B9C5",relief=FLAT, bd=0, cursor="hand2", command=lambda: login_action())
       btn.pack(fill=X, ipady=10)
 
       root.mainloop()

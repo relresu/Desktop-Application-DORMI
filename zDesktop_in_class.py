@@ -8,17 +8,17 @@ UNIFORM_FONT = ("Segoe UI", 10)
 
 WHITE     = "#ffffff"
 BLACK     = "#000000"
-HEADER_BG = "#eae8f0"
-ROW_ALT   = "#f7f6fb"
-ROW_SEL   = "#dcd8f0"
-BORDER    = "#dde0ee"
+HEADER_BG = "#84d6e0"
+ROW_ALT   = "#7adfec"
+ROW_SEL   = "#71e5f0"
+BORDER    = "#5fecff"
 FG_DARK   = "#1a1a2e"
-FG_MUTED  = "#9aa3c2"
+FG_MUTED  = "#9abac2"
 
 font_color_sidebar = "white"
-sidebar_color = "#8A5F41"
-active_color  = "#A77F60"
-content_color = "#F3E4C9"
+sidebar_color = "#41858A"
+active_color  = "#60A2A7"
+content_color = "#C9F3F3"
 black = "#070707"
 
 DB_NAME = "dorm_management.db"
@@ -450,7 +450,7 @@ class main(tk.Tk):
 
         self.show_page(self.dashboard_page, self.dashboardButton)
 
-        hover_color = "#BE9C7C"
+        hover_color = "#7CB6BE"
 
         def bind_hover(btn):
             def on_enter(e):
@@ -497,7 +497,7 @@ class main(tk.Tk):
 
         def make_card(parent, accent, emoji, num_attr, label_text):
             frame = tk.Frame(parent, width=200, height=150, bg="white",
-                             highlightbackground="#d0c4b0", highlightthickness=1)
+                             highlightbackground="#90c7d1", highlightthickness=1)
             frame.pack(side="left", padx=(0, 10), fill="x", expand=True)
             frame.pack_propagate(False)
             tk.Frame(frame, bg=accent, width=5).pack(side="left", fill="y")
