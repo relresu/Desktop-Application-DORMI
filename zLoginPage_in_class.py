@@ -7,6 +7,29 @@ import sys
 import os
 import hashlib
 
+import tkinter as tk
+
+root = tk.Tk()
+root.title("Dormi Login")
+
+#theme colors <3
+TEAL = "#23B3DC"
+LIGHT_TEAL = "#6AE5FC"
+WHITE = "#ffffff"
+GRAY = "#f0f0f0"
+
+#apply background <3 
+root.configure(bg=TEAL)
+
+#widgets with teal + gray <3
+lbl = tk.Label  (root, text="Welcome to Dormi!", font=("Arial", 24), bg=TEAL, fg=WHITE)
+lbl.pack(pady=20)
+
+btn = tk.Button(root, text="Login", font=("Arial", 14), bg=LIGHT_TEAL, fg=WHITE, activebackground=GRAY, relief=tk.FLAT, bd=0, cursor="hand2")
+btn.pack(pady=10)
+
+root.mainloop()
+
 def resource_path(relative_path):
     """Get the correct path whether running as script or .exe"""
     if hasattr(sys, '_MEIPASS'):

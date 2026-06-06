@@ -6,19 +6,26 @@ import re
 
 UNIFORM_FONT = ("Segoe UI", 10)
 
-WHITE     = "#ffffff"
-BLACK     = "#000000"
-HEADER_BG = "#eae8f0"
-ROW_ALT   = "#f7f6fb"
-ROW_SEL   = "#dcd8f0"
-BORDER    = "#dde0ee"
-FG_DARK   = "#1a1a2e"
-FG_MUTED  = "#9aa3c2"
+# THEME COLORS (Matched to Login Page)
+TEAL       = "#23B3DC"
+LIGHT_TEAL = "#6AE5FC"
+WHITE      = "#ffffff"
+GRAY       = "#f0f0f0"
 
+# APPLICATION LAYOUT COLORS 
+HEADER_BG  = "#23B3DC"       
+sidebar_color = "#23B3DC"   
+active_color  = "#6AE5FC"    
+content_color = "#f0f0f0"    
+
+# KEEP THESE FOR TABLES & BORDERS 
+BLACK     = "#000000"
+ROW_ALT   = "#f7f6fb"        
+ROW_SEL   = "#dcd8f0"        
+BORDER    = "#dde0ee"        
+FG_DARK   = "#1a1a2e"        
+FG_MUTED  = "#9aa3c2"        
 font_color_sidebar = "white"
-sidebar_color = "#8A5F41"
-active_color  = "#A77F60"
-content_color = "#F3E4C9"
 black = "#070707"
 
 DB_NAME = "dorm_management.db"
@@ -556,15 +563,15 @@ class main(tk.Tk):
             num_lbl.pack(anchor="w", padx=10)
             tk.Label(inner, text=label_text, font=("Arial", 13), bg="white", fg=accent).pack(anchor="w", padx=10, pady=(2, 0))
             return num_lbl
-
-        self.tsNum  = make_card(cards_frame, "#8A5F41", "🧑",  "tsNum",  "Total Students")
-        self.trNum  = make_card(cards_frame, "#4A8C7A", "🛏️", "trNum",  "Total Rooms")
-        self.tcNum  = make_card(cards_frame, "#A05C6A", "🧹",  "tcNum",  "Cleaning staff")
-        self.trevNum = make_card(cards_frame, "#A5AB2E", "💰", "trevNum", "Revenue this month")
-        self.tavNum  = make_card(cards_frame, "#27ae60", "🏠", "tavNum",  "Can accommodate")
-
+        
+self.tsNum  = make_card(cards_frame, TEAL, "🧑",  "tsNum",  "Total Students")
+self.trNum  = make_card(cards_frame, LIGHT_TEAL, "🛏️", "trNum",  "Total Rooms")
+self.tcNum  = make_card(cards_frame, TEAL, "🧹",  "tcNum",  "Cleaning staff")
+self.trevNum = make_card(cards_frame, LIGHT_TEAL, "💰", "trevNum", "Revenue this month")
+self.tavNum  = make_card(cards_frame, "#27ae60", "🏠", "tavNum",  "Can accommodate") # Kept green for availability!
         tk.Label(page, text="Recent student assignments", bg=content_color,
                  font=("Arial", 12, "bold"), fg="black").pack(anchor="w", pady=5, padx=30)
+
 
         self.treeStuAss = ttk.Treeview(page, columns=("Student", "Building", "Room", "Status"), show="headings")
         for col, w in [("Student", 150), ("Building", 50), ("Room", 50), ("Status", 75)]:

@@ -6,22 +6,35 @@ import re
 
 UNIFORM_FONT = ("Segoe UI", 10)
 
-WHITE     = "#ffffff"
-BLACK     = "#000000"
-HEADER_BG = "#eae8f0"
-ROW_ALT   = "#f7f6fb"
-ROW_SEL   = "#dcd8f0"
-BORDER    = "#dde0ee"
-FG_DARK   = "#1a1a2e"
-FG_MUTED  = "#9aa3c2"
 
+
+# --- THEME COLORS (Matched to Login Page) ---
+
+TEAL       = "#23B3DC"
+LIGHT_TEAL = "#6AE5FC"
+WHITE      = "#ffffff"
+GRAY       = "#f0f0f0"
+
+
+
+# COLORS <3
+HEADER_BG = "#23B3DC" 
+sidebar_color = "#23B3DC" 
+active_color = "#6AE5FC"
+content_color = "#f0f0f0" 
+
+
+BLACK = "#000000"
+ROW_ALT = "#f7f6fb"    
+ROW_SEL = "#dcd8f0"      
+BORDER  = "#dde0ee"        
+FG_DARK = "#1a1a2e"        
+FG_MUTED  = "#9aa3c2"       
 font_color_sidebar = "white"
-sidebar_color = "#8A5F41"
-active_color  = "#A77F60"
-content_color = "#F3E4C9"
-black = "#070707"
 
-DB_NAME = "dorm_management.db"
+#DATABASE<3 
+
+DB_NAME = "dorm_management.db" 
 
 
 # ══════════════════════════════════════════════════════════════════════

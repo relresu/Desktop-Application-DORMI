@@ -4,20 +4,29 @@ from tkinter import *
 
 UNIFORM_FONT = ("Segoe UI", 10)
 
+#THEME COLORS 
+TEAL       = "#23B3DC"
+LIGHT_TEAL = "#6AE5FC"
 WHITE      = "#ffffff"
-BLACK      = "#000000"
-HEADER_BG  = "#eae8f0"
-ROW_ALT    = "#f7f6fb"
-ROW_SEL    = "#dcd8f0"
-BORDER     = "#dde0ee"
-FG_DARK    = "#1a1a2e"
-FG_MUTED   = "#9aa3c2"
+GRAY       = "#f0f0f0"
 
+#APPLICATION LAYOUT COLORS
+HEADER_BG  = "#23B3DC"       
+sidebar_color = "#23B3DC"    
+active_color  = "#6AE5FC"    
+content_color = "#f0f0f0"    
+
+#THESE FOR TABLES & BORDER 
+BLACK     = "#000000"
+ROW_ALT   = "#f7f6fb"        
+ROW_SEL   = "#dcd8f0"        
+BORDER    = "#dde0ee"        
+FG_DARK   = "#1a1a2e"        
+FG_MUTED  = "#9aa3c2"        
 font_color_sidebar = "white"
-sidebar_color = "#8A5F41"
-active_color  = "#A77F60"
-content_color = "#F3E4C9"
 black = "#070707"
+
+DB_NAME = "dorm_management.db"
 
 def main():
     root = tk.Tk()
@@ -26,47 +35,58 @@ def main():
     root.title("Dormi Admin Panel")
 
     # ── Page content functions ──────────────────────────────
-    def build_dashboard_page(page):
+def build_dashboard_page(page):
         tk.Label(page, text="Dashboard", bg=content_color, fg="black",
                  font=("Arial", 16, "bold")).pack(anchor="w", pady=20, padx=20)
 
         cards_frame = tk.Frame(page, bg=content_color)
         cards_frame.pack(fill="x", padx=30, pady=10)
 
+        # ─── CARD 1: Total Students ───────────────────────────
         totalstudents_Lframe = tk.LabelFrame(cards_frame, width=200, height=150, bg="white")
         totalstudents_Lframe.pack(side="left", padx=(0, 10), fill="x", expand=True)
         totalstudents_Lframe.pack_propagate(False)
-        tk.Label(totalstudents_Lframe, text="🧑", font=("Arial", 24), bg="white", fg="brown").pack(anchor="w", padx=10, pady=5)
+        
+        # Updated icon color to theme TEAL
+        tk.Label(totalstudents_Lframe, text="🧑", font=("Arial", 24), bg="white", fg=TEAL).pack(anchor="w", padx=10, pady=5)
         tsNum = tk.Label(totalstudents_Lframe, text="0", font=("Arial", 24, "bold"), bg="white", fg="black")
         tsNum.pack(anchor="w", padx=10, pady=5)
         tk.Label(totalstudents_Lframe, text="Total students", font=("Arial", 15), bg="white", fg="black").pack(anchor="w", padx=10, pady=(5, 0))
 
+        # ─── CARD 2: Total Rooms ──────────────────────────────
         totalrooms_Lframe = tk.LabelFrame(cards_frame, width=200, height=150, bg="white")
         totalrooms_Lframe.pack(side="left", padx=10, fill="x", expand=True)
         totalrooms_Lframe.pack_propagate(False)
-        tk.Label(totalrooms_Lframe, text="🛏️", font=("Arial", 24), bg="white", fg="Green").pack(anchor="w", padx=10, pady=5)
+        
+        # Updated icon color to theme LIGHT_TEAL
+        tk.Label(totalrooms_Lframe, text="🛏️", font=("Arial", 24), bg="white", fg=LIGHT_TEAL).pack(anchor="w", padx=10, pady=5)
         trNum = tk.Label(totalrooms_Lframe, text="0", font=("Arial", 24, "bold"), bg="white", fg="black")
         trNum.pack(anchor="w", padx=10, pady=5)
         tk.Label(totalrooms_Lframe, text="Total rooms", font=("Arial", 15), bg="white", fg="black").pack(anchor="w", padx=10, pady=(5, 0))
 
+        # ─── CARD 3: Rooms Occupied ───────────────────────────
         totalroomsoccupied_Lframe = tk.LabelFrame(cards_frame, width=200, height=150, bg="white")
         totalroomsoccupied_Lframe.pack(side="left", padx=10, fill="x", expand=True)
         totalroomsoccupied_Lframe.pack_propagate(False)
-        tk.Label(totalroomsoccupied_Lframe, text="🛏️", font=("Arial", 24), bg="white", fg="violet").pack(anchor="w", padx=10, pady=5)
+        
+        # FIXED: Cleaned up the broken string syntax and updated icon color to theme TEAL
+        tk.Label(totalroomsoccupied_Lframe, text="🛏️", font=("Arial", 24), bg="white", fg=TEAL).pack(anchor="w", padx=10, pady=5)
         troNum = tk.Label(totalroomsoccupied_Lframe, text="0", font=("Arial", 24, "bold"), bg="white", fg="black")
         troNum.pack(anchor="w", padx=10, pady=5)
         tk.Label(totalroomsoccupied_Lframe, text="Rooms occupied", font=("Arial", 15), bg="white", fg="black").pack(anchor="w", padx=10, pady=(5, 0))
 
+        # ─── CARD 4: Cleaning Tasks ───────────────────────────
         totalcleaning_Lframe = tk.LabelFrame(cards_frame, width=200, height=150, bg="white")
         totalcleaning_Lframe.pack(side="left", padx=(10, 0), fill="x", expand=True)
         totalcleaning_Lframe.pack_propagate(False)
-        tk.Label(totalcleaning_Lframe, text="🧹", font=("Arial", 24), bg="white", fg="brown").pack(anchor="w", padx=10, pady=5)
+        
+        # FIXED: Cleaned up the broken string syntax and updated icon color to theme LIGHT_TEAL
+        tk.Label(totalcleaning_Lframe, text="🧹", font=("Arial", 24), bg="white", fg=LIGHT_TEAL).pack(anchor="w", padx=10, pady=5)
         tcNum = tk.Label(totalcleaning_Lframe, text="0", font=("Arial", 24, "bold"), bg="white", fg="black")
         tcNum.pack(anchor="w", padx=10, pady=5)
         tk.Label(totalcleaning_Lframe, text="Cleaning tasks", font=("Arial", 15), bg="white", fg="black").pack(anchor="w", padx=10, pady=(5, 0))
 
         tk.Label(page, text="Recent student assignments", bg=content_color, font=("Arial", 12, "bold"), fg="black").pack(anchor="w", pady=5, padx=30)
-
         treeStuAss = ttk.Treeview(page, columns=("Student", "Room", "Start Date", "Status"), show="headings")
         treeStuAss.heading("Student", text="Student Name")
         treeStuAss.heading("Room",    text="Room")
@@ -95,7 +115,6 @@ def main():
 
     def build_students_page(page):
 
-        # ── Add Student window ───────────────────────────────
         def add_student_window(prefill=None, edit_item=None):
             win = Toplevel()
             win.title("Edit Student" if edit_item else "Add Student")
@@ -117,7 +136,6 @@ def main():
             midFrame.columnconfigure(0, weight=1)
             midFrame.columnconfigure(1, weight=1)
 
-            # Student No & Name
             tk.Label(midFrame, text="Student No.", bg=WHITE, fg=FG_DARK,
                      font=UNIFORM_FONT).grid(row=0, column=0, sticky="w", padx=(0,8), pady=(0,2))
             tk.Label(midFrame, text="Name", bg=WHITE, fg=FG_DARK,
@@ -156,7 +174,6 @@ def main():
 
             e_contact = make_entry(midFrame, 5, 1)
 
-            # Pre-fill if editing
             if prefill:
                 e_no.insert(0, prefill[0])
                 e_name.insert(0, prefill[1])
@@ -165,7 +182,6 @@ def main():
                 statusVar.set(prefill[4])
                 e_contact.insert(0, prefill[5])
 
-            # Error label
             err_label = tk.Label(win, text="", fg="#c0392b", bg=content_color, font=UNIFORM_FONT)
             err_label.pack()
 
@@ -198,7 +214,6 @@ def main():
                       fg="#c0392b", relief="flat", padx=12, pady=5,
                       cursor="hand2", command=win.destroy).pack(side="right")
 
-        # ── Delete selected ──────────────────────────────────
         def delete_student():
             selected = tree.selection()
             if not selected:
@@ -208,7 +223,6 @@ def main():
                 tree.delete(selected[0])
                 update_count()
 
-        # ── Edit selected ────────────────────────────────────
         def edit_student():
             selected = tree.selection()
             if not selected:
@@ -217,7 +231,6 @@ def main():
             values = tree.item(selected[0], "values")
             add_student_window(prefill=values, edit_item=selected[0])
 
-        # ── Assign Room window ───────────────────────────────
         def assign_room():
             selected = tree.selection()
             if not selected:
@@ -281,7 +294,6 @@ def main():
                       fg="#c0392b", relief="flat", padx=12, pady=5,
                       cursor="hand2", command=win.destroy).pack(side="right")
 
-        # ── Simple helpers ───────────────────────────────────
         def messagebox(msg, title="Info"):
             win = Toplevel()
             win.title(title)
@@ -322,7 +334,6 @@ def main():
             count = len(tree.get_children())
             count_label.config(text=f"{count} student{'s' if count != 1 else ''}")
 
-        # ── Top bar ──────────────────────────────────────────
         topbar = tk.Frame(page, bg=content_color)
         topbar.pack(fill="x", padx=28, pady=(20, 12))
 
@@ -335,13 +346,13 @@ def main():
                   padx=12, pady=5, cursor="hand2",
                   command=add_student_window).pack(side="right")
 
-        # ── Card ─────────────────────────────────────────────
         card = tk.Frame(page, bg=WHITE, highlightbackground=BORDER, highlightthickness=1)
         card.pack(fill="both", expand=True, padx=28, pady=(0, 20))
 
         search_wrap = tk.Frame(card, bg=WHITE, highlightbackground=BORDER, highlightthickness=1)
         search_wrap.pack(fill="x", padx=16, pady=(14, 10))
-        tk.Label(search_wrap, text="🔍", bg=WHITE, fg=FG_MUTED,
+        
+        tk.Label(search_wrap, text="🔍", bg=WHITE, fg=TEAL,
                  font=UNIFORM_FONT).pack(side="left", padx=(8, 2), pady=6)
         search_entry = tk.Entry(search_wrap, bg=WHITE, fg=FG_MUTED,
                                 font=UNIFORM_FONT, relief="flat", bd=0,
@@ -378,7 +389,6 @@ def main():
             tree.heading(cid, text=heading, anchor=anchor)
             tree.column(cid,  width=width,  anchor=anchor, stretch=True)
 
-        # Sample data — remove when DB is connected
         sample_students = [
             ("2021-0001", "Juan dela Cruz",   "BSCS",   "101", "Active",   "09171234567"),
             ("2021-0002", "Maria Santos",     "BSIT",   "102", "Active",   "09181234567"),
@@ -417,6 +427,7 @@ def main():
         tk.Label(card, text="ⓘ  Click a row to select before editing, assigning, or deleting.",
                  bg=WHITE, fg=FG_MUTED, font=("Segoe UI", 8),
                  anchor="w").pack(fill="x", padx=20, pady=(0, 10))
+
 
     def build_rooms_page(page):
 
@@ -483,7 +494,6 @@ def main():
                       fg="#c0392b", relief="flat", padx=12, pady=5,
                       cursor="hand2", command=win.destroy).pack(side="right")
 
-        # ── Top bar ─────────────────────────────────────────
         topbar = tk.Frame(page, bg=content_color)
         topbar.pack(fill="x", padx=28, pady=(20, 12))
 
@@ -494,14 +504,13 @@ def main():
                   padx=12, pady=5, cursor="hand2",
                   command=add_room_window).pack(side="right")
 
-        # ── Card ────────────────────────────────────────────
         card = tk.Frame(page, bg=WHITE, highlightbackground=BORDER, highlightthickness=1)
         card.pack(fill="both", expand=True, padx=28, pady=(0, 20))
 
-        # ── Search bar ──────────────────────────────────────
         search_wrap = tk.Frame(card, bg=WHITE, highlightbackground=BORDER, highlightthickness=1)
         search_wrap.pack(fill="x", padx=16, pady=(14, 10))
-        tk.Label(search_wrap, text="🔍", bg=WHITE, fg=FG_MUTED,
+        
+        tk.Label(search_wrap, text="🔍", bg=WHITE, fg=TEAL,
                  font=UNIFORM_FONT).pack(side="left", padx=(8, 2), pady=6)
         search_entry = tk.Entry(search_wrap, bg=WHITE, fg=FG_MUTED,
                                 font=UNIFORM_FONT, relief="flat", bd=0,
@@ -509,18 +518,17 @@ def main():
         search_entry.insert(0, "Search by room number or type...")
         search_entry.pack(side="left", fill="x", expand=True, pady=7, padx=4)
 
-        # ── Filter buttons ───────────────────────────────────
         filter_frame = tk.Frame(card, bg=WHITE)
         filter_frame.pack(fill="x", padx=16, pady=(0, 8))
         tk.Label(filter_frame, text="Filter:", bg=WHITE, fg=FG_MUTED,
                  font=("Segoe UI", 9)).pack(side="left", padx=(0, 6))
+        
         for label, color in [("All", FG_DARK), ("Vacant", "#27ae60"),
                               ("Occupied", "#8e44ad"), ("Maintenance", "#e67e22")]:
             tk.Button(filter_frame, text=label, bg=WHITE, fg=color,
                       font=("Segoe UI", 8), relief="solid", bd=1,
                       padx=10, pady=3, cursor="hand2").pack(side="left", padx=3)
 
-        # ── Treeview style ───────────────────────────────────
         style = ttk.Style()
         style.theme_use("clam")
         style.configure("Rooms.Treeview", background=WHITE, foreground=FG_DARK,
@@ -532,7 +540,6 @@ def main():
                   foreground=[("selected", FG_DARK)])
         style.layout("Rooms.Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
 
-        # ── Treeview ─────────────────────────────────────────
         columns = ("room_no", "type", "capacity", "occupants", "status", "last_cleaned")
         tree_frame = tk.Frame(card, bg=WHITE)
         tree_frame.pack(fill="both", expand=True, padx=16)
@@ -587,7 +594,7 @@ def main():
                  bg=WHITE, fg=FG_MUTED, font=("Segoe UI", 8),
                  anchor="w").pack(fill="x", padx=20, pady=(0, 10))
 
-    def CSassign_window():
+   def CSassign_window():
         assign = Toplevel()
         assign.title("Assign Cleaning")
         assign.config(bg=content_color)
@@ -642,8 +649,14 @@ def main():
 
         bottomFrame = tk.Frame(assign, bg=content_color)
         bottomFrame.pack(fill="x", padx=15, pady=15)
-        tk.Button(bottomFrame, text="Save Schedule", font=UNIFORM_FONT).pack(side="right", padx=(5, 0))
+        
+        # Styled to match your theme (Black background, White text)
+        tk.Button(bottomFrame, text="Save Schedule", font=UNIFORM_FONT,
+                  bg=BLACK, fg=WHITE, relief="flat", padx=12, pady=5,
+                  cursor="hand2").pack(side="right", padx=(5, 0))
+                  
         tk.Button(bottomFrame, text="Cancel", fg="#c0392b", font=UNIFORM_FONT,
+                  relief="flat", padx=12, pady=5, cursor="hand2", 
                   command=assign.destroy).pack(side="right")
 
     def build_cleaning_page(page):
@@ -677,7 +690,7 @@ def main():
         style.layout("CleaningStaff.Treeview", [("Treeview.treearea", {"sticky": "nswe"})])
 
         tree_frame = tk.Frame(card, bg=WHITE)
-        tree = ttk.Treeview(tree_frame,
+        tree = ttk.Treeview(tree_frame, style="CleaningStaff.Treeview",
                             columns=("CS_ID", "CS_NAME", "CS_CONTACT", "CS_EMAIL"),
                             show="headings")
         tree.heading("CS_ID",      text="Staff ID")
@@ -720,8 +733,9 @@ def main():
         instrucLabel.pack(fill="x", padx=20, pady=(0, 10))
 
     def build_settings_page(page):
+        # Adjusted text color to FG_DARK so it is readable against the background
         tk.Label(page, text="FOR LOG OUT AND USER MANAGEMENT", bg=content_color,
-                 fg=font_color_sidebar, font=("Arial", 16, "bold")).pack(pady=20)
+                 fg=FG_DARK, font=("Arial", 16, "bold")).pack(pady=20)
 
     # ── Main Sidebar ────────────────────────────────────────
     sidebar = tk.Frame(root, bg=sidebar_color, width=300)
@@ -805,5 +819,6 @@ def main():
     show_page(dashboard_page, dashboardButton)
 
     root.mainloop()
+
 if __name__ == "__main__":
     main()
